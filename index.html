@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SpendSense · Transaction review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f7f7;
+        color: #16323a;
+        font: 15px/1.55 system-ui;
+      }
+      main {
+        max-width: 1280px;
+        padding: 26px 4%;
+        margin: auto;
+      }
+      header,
+      .row,
+      nav {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        color: #036a60;
+        font-weight: 700;
+      }
+      header b {
+        font-size: 22px;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 46px);
+        letter-spacing: -0.04em;
+        margin: 24px 0 4px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0 0 12px;
+      }
+      p {
+        color: #47606b;
+        margin: 6px 0 16px;
+      }
+      section,
+      article,
+      details {
+        background: white;
+        border: 1px solid #dae4e6;
+        padding: 20px;
+        border-radius: 16px;
+        margin: 10px 0;
+        min-width: 0;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        max-width: 100%;
+        padding: 9px;
+        border-radius: 9px;
+        border: 1px solid #a5c2bf;
+        background: white;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover,
+      button.active,
+      #train {
+        background: #086e65;
+        color: white;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      .cards,
+      .charts {
+        display: grid;
+        gap: 15px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .charts {
+        grid-template-columns: 1.5fr 1fr;
+      }
+      .cards strong {
+        display: block;
+        font-size: clamp(20px, 2.4vw, 32px);
+      }
+      .chart {
+        height: 310px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 430px;
+      }
+      table {
+        border-collapse: collapse;
+        text-align: left;
+        white-space: nowrap;
+        width: 100%;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #e0eaec;
+      }
+      th {
+        background: #f0f7f6;
+        position: sticky;
+        top: 0;
+      }
+      #status {
+        font-weight: 600;
+        margin-top: 12px;
+        color: #815121;
+      }
+      #pct {
+        accent-color: #087568;
+      }
+      label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      a {
+        color: inherit;
+      }
+      #download {
+        margin-left: auto;
+      }
+      @media (max-width: 760px) {
+        .charts,
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        main {
+          padding: 18px 3%;
+        }
+        section,
+        article {
+          padding: 13px;
+        }
+        .cards strong {
+          display: inline;
+          float: right;
+        }
+        .chart {
+          height: 280px;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Di-suEvj.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>SpendSense</b><span>Private analysis · Runs on this device</span>
+      </header>
+      <h1>Where did your money go?</h1>
+      <p>
+        Explore two datasets or train an anomaly detector on your own statement.
+      </p>
+      <nav>
+        <button id="household">Household · 24 months</button
+        ><button id="retail">UK retail · 15,826 baskets</button
+        ><button id="upload">Use my statement</button>
+      </nav>
+      <section id="panel" hidden>
+        <h2>Import transactions</h2>
+        <p>
+          Use a CSV or XLSX with date (YYYY-MM-DD), merchant or description,
+          amount, and optional category and currency. Include at least 40
+          purchases. Files stay in this tab.
+        </p>
+        <div class="row">
+          <input id="file" type="file" accept=".csv,.xlsx" /><select
+            id="currency"
+            aria-label="Currency"
+          >
+            <option>USD</option>
+            <option>GBP</option>
+            <option>EUR</option>
+            <option>INR</option>
+            <option>CAD</option>
+            <option>AUD</option></select
+          ><label
+            ><input type="checkbox" id="negative" />Expenses are negative</label
+          ><button id="train">Train and analyze</button>
+        </div>
+      </section>
+      <div id="status" role="status"></div>
+      <div id="dashboard" hidden>
+        <div class="cards">
+          <article>Total purchases<strong id="total"></strong></article>
+          <article>Flagged for review<strong id="flags"></strong></article>
+          <article id="forecast"></article>
+        </div>
+        <div class="charts">
+          <section>
+            <h2>Monthly spending</h2>
+            <div class="chart" id="months"></div>
+          </section>
+          <section>
+            <h2>Category mix</h2>
+            <div class="chart" id="mix"></div>
+          </section>
+        </div>
+        <details>
+          <summary>Forecast check</summary>
+          <p id="accuracy"></p>
+        </details>
+        <section>
+          <h2>Review unusual purchases</h2>
+          <div class="row">
+            <label
+              >Flag above percentile
+              <input id="pct" type="range" min="90" max="99" value="98" /><b
+                id="value"
+                >98</b
+              ></label
+            ><select id="filter" aria-label="Category"></select>
+          </div>
+          <div class="chart" id="points"></div>
+          <div class="row">
+            <label
+              ><input id="only" type="checkbox" checked />Flagged only</label
+            ><span id="count"></span
+            ><button id="download">Export review JSON</button>
+          </div>
+          <p>
+            Higher errors indicate less familiar patterns. Relative cost
+            compares a purchase to the training median for that category. A flag
+            does not establish fraud.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Merchant</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Relative cost</th>
+                  <th>Error</th>
+                  <th>Period</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <p>
+        Retail sample adapted from
+        <a href="https://doi.org/10.24432/C5BW33">Chen, UCI Online Retail</a>
+        under CC BY 4.0.
+        <a href="https://github.com/AjaxKronus/SpendSense"
+          >Source and methods</a
+        >
+      </p>
+    </main>
+  </body>
+</html>
