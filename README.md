@@ -1,10 +1,16 @@
 # SpendSense
 How unusual is this purchase compared with similar ones, and how reliable is the next month's forecast? Train a PyTorch autoencoder on your own statement, review flagged transactions and compare two forecasting methods.
 
+![Household spending dashboard with the monthly trend, category mix and an expense spike](docs/preview.png)
+
 **Two ways to test it**  
 Start with a simulated household and find the $1,100 cafe bill. Then select **Explore 15,826 UK retail baskets** to run the same pipeline on real invoice totals. The dashboard compares ridge regression against a trailing average using only earlier months for each prediction.
 
 [![Clean installation and tests](https://github.com/AjaxKronus/SpendSense/actions/workflows/check.yml/badge.svg)](https://github.com/AjaxKronus/SpendSense/actions/workflows/check.yml)
+
+**What the historical check found.** On the retail sample, the trailing three-month average had lower mean absolute error (£214,049) than ridge regression (£240,207) across five one-month forecasts. The headline still shows the ridge estimate. Open Forecast check to compare both methods before relying on it. These are aggregate store totals, and five comparisons are too few to select a universal winner.
+
+[View the clean Linux installation and browser test](https://github.com/AjaxKronus/SpendSense/actions/runs/49666433320) that produced this screenshot.
 
 ## Run on your machine
 
