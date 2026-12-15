@@ -1,4 +1,9 @@
 # SpendSense
+
+## [Launch SpendSense in your browser ↗](https://ajaxkronus.github.io/SpendSense/)
+
+Open **UK retail** for the public dataset, or choose **Use my statement** to train on your own CSV or XLSX. No installation or sign-in is required. Files stay on your device.
+
 How unusual is this purchase compared with similar ones, and how reliable is the next month's forecast? Train a PyTorch autoencoder on your own statement, review flagged transactions and compare two forecasting methods.
 
 ![Household spending dashboard with the monthly trend, category mix and an expense spike](docs/preview.png)
@@ -11,6 +16,14 @@ Start with a simulated household and find the $1,100 cafe bill. Then select **Ex
 **What the historical check found.** On the retail sample, the trailing three-month average had lower mean absolute error (£214,049) than ridge regression (£240,207) across five one-month forecasts. The headline still shows the ridge estimate. Open Forecast check to compare both methods before relying on it. These are aggregate store totals, and five comparisons are too few to select a universal winner.
 
 [View the clean Linux installation and browser test](https://github.com/AjaxKronus/SpendSense/actions/runs/49666433320) that produced this screenshot.
+
+## Browser edition
+
+The two example datasets use precomputed scores from the PyTorch engine. For personal files the site trains a TensorFlow.js autoencoder locally with the same layer sizes and feature definitions. To limit browser workload it samples at most 1,024 training rows from the oldest 80% and scores all rows. Scores can differ from Python. Upload 40–50,000 valid purchases in a file up to 12 MB. The review table shows the first 200 matches and the JSON export includes all filtered rows. The SQLite integration requires the local Python app.
+
+To rebuild, run `python export_web.py` with the Python dependencies installed, then enter web/ and run `npm ci` and `npm run build`. Publish the contents of web/dist/ to gh-pages.
+
+[Live browser tests](https://github.com/AjaxKronus/SpendSense/actions/workflows/live.yml) run against the public URL.
 
 ## Run on your machine
 
