@@ -24,3 +24,5 @@ private/
 preview.png
 *.log
 .ruff_cache/
+
+web/public/

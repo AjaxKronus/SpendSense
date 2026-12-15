@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"vite build --base=./"},"dependencies":{"@tensorflow/tfjs":"^4.22.0","papaparse":"^5.7.2","plotly.js-basic-dist-min":"^4.3.1","read-excel-file":"^5.8.8","vite":"^6.4.6"}}
